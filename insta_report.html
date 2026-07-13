@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liked: A Self Portrait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a24;
+    --paper:#faf6ee;
+    --card:#ffffff;
+    --heart:#e0574c;
+    --gold:#d9a441;
+    --plum:#5b3a5e;
+    --teal:#2f6f6a;
+    --line:#e7e0d3;
+    --muted:#8a8378;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(28,26,36,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 24px 120px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 0 60px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--heart);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:22px;
+  }
+  .hero .eyebrow .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--heart);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:0.4; transform:scale(0.8);}
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(40px, 7vw, 68px);
+    line-height:1.05;
+    margin:0 0 20px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--heart);
+  }
+  .hero p.sub{
+    font-size:18px;
+    color:#514c46;
+    max-width:52ch;
+    margin:0;
+  }
+
+  /* ---------- STAT STRIP ---------- */
+  .stat-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    margin:40px 0 0;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--card);
+  }
+  .stat{
+    flex:1 1 0;
+    min-width:0;
+    padding:18px 16px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:clamp(15px, 2.6vw, 24px);
+    font-weight:600;
+    color:var(--plum);
+    display:block;
+    line-height:1.25;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    hyphens:auto;
+  }
+  .stat .label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    margin-top:4px;
+    display:block;
+  }
+
+  /* ---------- SECTION LABEL (like a feed timestamp divider) ---------- */
+  .section-label{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:80px 0 26px;
+  }
+  .section-label .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:var(--paper);
+    padding:5px 10px;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+  .section-label .rule{
+    height:1px;
+    flex:1;
+    background:var(--line);
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-size:28px;
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  .section-intro{
+    color:#514c46;
+    max-width:60ch;
+    margin:0 0 26px;
+  }
+
+  /* ---------- POST CARD ---------- */
+  .post{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(28,26,36,0.03);
+    margin-bottom:20px;
+  }
+  .post-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .avatar{
+    width:34px;height:34px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+    flex-shrink:0;
+    color:white;
+  }
+  .avatar.plum{background:var(--plum);}
+  .avatar.teal{background:var(--teal);}
+  .avatar.gold{background:var(--gold);}
+  .avatar.heart{background:var(--heart);}
+  .post-head .who{
+    font-weight:600;
+    font-size:14.5px;
+  }
+  .post-head .what{
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .post-content{
+    padding:22px 20px 6px;
+  }
+  .post-content img{
+    width:100%;
+    display:block;
+    border-radius:10px;
+    background:#f1ede3;
+    border:1px solid var(--line);
+  }
+  .caption{
+    padding:16px 20px 20px;
+    font-size:14.5px;
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .caption .heart-icon{
+    color:var(--heart);
+    flex-shrink:0;
+    margin-top:2px;
+  }
+  .caption p{
+    margin:0;
+    color:#3a3630;
+  }
+  .caption strong{
+    color:var(--ink);
+  }
+
+  /* image placeholder note, remove once real chart images are in place */
+  .placeholder-note{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    background:#f1ede3;
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:40px 20px;
+    text-align:center;
+  }
+
+  /* ---------- TAKEAWAY ---------- */
+  .takeaway{
+    margin-top:90px;
+    padding:44px 36px;
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .takeaway::before{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:180px; height:180px;
+    background:radial-gradient(circle, rgba(224,87,76,0.35), transparent 70%);
+  }
+  .takeaway .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+    display:block;
+  }
+  .takeaway h2{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:26px;
+    line-height:1.4;
+    margin:0;
+    max-width:56ch;
+    position:relative;
+  }
+
+  footer{
+    margin-top:60px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  @media (max-width:600px){
+    .hero{padding:60px 0 40px;}
+    .stat-strip{flex-direction:column;}
+    .stat{border-right:none; border-bottom:1px solid var(--line);}
+    .stat:last-child{border-bottom:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow"><span class="dot"></span> Personal Data / Instagram Liked Posts</div>
+    <h1>Everything I've <em>liked</em>,<br>read back to me.</h1>
+    <p class="sub">A breakdown of who I follow, what I'm into, and when I actually scroll — built entirely from my own liked-posts export.</p>
+
+    <!-- STAT STRIP: replace the four values below with your real numbers -->
+    <div class="stat-strip">
+      <div class="stat"><span class="num">1,212</span><span class="label">Posts liked</span></div>
+      <div class="stat"><span class="num">TOP_GENRE</span><span class="label">Top genre</span></div>
+      <div class="stat"><span class="num">TOP_ACCOUNT</span><span class="label">Top account</span></div>
+      <div class="stat"><span class="num">DAY_OR_NIGHT</span><span class="label">Mostly scroll at</span></div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION: WHO I FOLLOW ============ -->
+  <div class="section-label"><span class="tag">01 / Accounts</span><span class="rule"></span></div>
+  <h2 class="section-title">Who I Follow</h2>
+  <p class="section-intro">Out of everyone I've liked posts from, a handful of accounts show up again and again.</p>
+
+  <div class="post">
+    <div class="post-head">
+      <div class="avatar plum">@</div>
+      <div>
+        <div class="who">Top Accounts</div>
+        <div class="what">by number of liked posts</div>
+      </div>
+    </div>
+    <div class="post-content">
+      <img src="assets/top_accounts.png" alt="Top 10 most-liked accounts bar chart">
+      <!--<div class="placeholder-note">top_accounts.png goes here</div>-->
+    </div>
+  </div>
+
+  <!-- ============ SECTION: WHAT I'M INTO ============ -->
+  <div class="section-label"><span class="tag">02 / Genres</span><span class="rule"></span></div>
+  <h2 class="section-title">What I'm Into</h2>
+  <p class="section-intro">Every liked post was tagged with one or more genres based on its caption and hashtags. A post can count toward more than one.</p>
+
+  <div class="post">
+    <div class="post-head">
+      <div class="avatar teal">#</div>
+      <div>
+        <div class="who">Most Liked Genres</div>
+        <div class="what">across all liked posts</div>
+      </div>
+    </div>
+    <div class="post-content">
+      <img src="assets/genres.png" alt="Most liked genres horizontal bar chart"> 
+      <!--<div class="placeholder-note">genres.png goes here</div>-->
+    </div>
+  </div>
+
+  <!-- ============ SECTION: HOW I BROWSE ============ -->
+  <div class="section-label"><span class="tag">03 / Timing</span><span class="rule"></span></div>
+  <h2 class="section-title">How I Browse</h2>
+  <p class="section-intro">Beyond what I like, the timing tells its own story.</p>
+
+  <div class="post">
+    <div class="post-head">
+      <div class="avatar gold">&#9728;</div>
+      <div>
+        <div class="who">Day vs Night</div>
+        <div class="what">6am&ndash;6pm counted as day</div>
+      </div>
+    </div>
+    <div class="post-content">
+      <img src="assets/day_night.png" alt="Day vs night bar chart"> 
+      <!--<div class="placeholder-note">day_night.png goes here</div>-->
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="post-head">
+      <div class="avatar plum">&#8599;</div>
+      <div>
+        <div class="who">Monthly Trend</div>
+        <div class="what">liked posts by month, by year</div>
+      </div>
+    </div>
+    <div class="post-content">
+      <img src="assets/monthly_trend.png" alt="Liked posts by month, by year line chart"> 
+      <!--<div class="placeholder-note">monthly_trend.png goes here</div>-->
+    </div>
+  </div>
+
+  <!-- ============ SECTION: THE NUMBERS BEHIND IT ============ -->
+  <div class="section-label"><span class="tag">04 / Details</span><span class="rule"></span></div>
+  <h2 class="section-title">The Numbers Behind It</h2>
+  <p class="section-intro">A couple of smaller details worth a look.</p>
+
+  <div class="post">
+    <div class="post-head">
+      <div class="avatar heart">?</div>
+      <div>
+        <div class="who">Owner Name: Unknown vs Named</div>
+        <div class="what">accounts with no display name set</div>
+      </div>
+    </div>
+    <div class="post-content">
+      <img src="assets/owner_name.png" alt="Unknown vs named owner donut chart"> 
+      <!--<div class="placeholder-note">owner_name_donut.png goes here</div>-->
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="post-head">
+      <div class="avatar teal">#</div>
+      <div>
+        <div class="who">Most Used Hashtags</div>
+        <div class="what">top 10 across all liked posts</div>
+      </div>
+    </div>
+    <div class="post-content">
+      <img src="assets/hashtag.png" alt="Most used hashtags bar chart"> 
+      <!--<div class="placeholder-note">hashtags.png goes here</div>-->
+    </div>
+  </div>
+
+  <!-- ============ TAKEAWAY ============ -->
+  <div class="takeaway">
+    <span class="tag">Overall Takeaway</span>
+    <h2>Write your closing reflection here — tie together the top account, top genre, and browsing pattern into a short, personal paragraph about what this data says about you.</h2>
+  </div>
+
+  <footer>
+    <span>Built with pandas, BeautifulSoup &amp; matplotlib</span>
+    <span>Instagram Liked Posts EDA &mdash; personal project</span>
+  </footer>
+
+</div>
+</body>
+</html>
