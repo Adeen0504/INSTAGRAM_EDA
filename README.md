@@ -112,7 +112,7 @@ Place the HTML file inside the project's **data/** folder.
 Open:
 
 ```
-notebooks/insta_scraping.ipynb
+Scraping/insta_scraping.ipynb
 ```
 
 Update the HTML file path if necessary.
@@ -132,7 +132,7 @@ instagram_liked_post.csv
 Open:
 
 ```
-notebooks/insta_cleaning.ipynb
+Cleaning/insta_cleaning.ipynb
 ```
 
 Run all cells.
@@ -157,7 +157,7 @@ cleaned_instagram_liked_post.csv
 Open:
 
 ```
-notebooks/insta_visualization.ipynb
+Visualization/insta_visualization.ipynb
 ```
 
 Run all cells.
